@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小枫圣诞快乐</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(ellipse at 50% 20%, #1b3a6b 0%, #0d1f3d 45%, #060f22 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== 雪花画布 ===== */
+  #snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ===== 舞台 ===== */
+  .scene {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 4vh;
+  }
+
+  /* ===== 圣诞树 ===== */
+  .tree {
+    position: relative;
+    width: 320px;
+    height: 430px;
+  }
+
+  /* 顶部星星 */
+  .star {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 44px;
+    color: #ffd94d;
+    text-shadow: 0 0 12px #ffd94d, 0 0 28px #ffb300;
+    animation: starTwinkle 1.6s ease-in-out infinite;
+    z-index: 5;
+  }
+
+  @keyframes starTwinkle {
+    0%, 100% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; }
+    50%      { transform: translateX(-50%) scale(1.18) rotate(10deg); opacity: .75; }
+  }
+
+  /* 树冠层（三角形） */
+  .layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    background: linear-gradient(180deg, #2f9e57 0%, #1d7a40 60%, #145c2f 100%);
+  }
+
+  .layer.l1 { width: 170px; height: 150px; top: 34px; }
+  .layer.l2 { width: 240px; height: 170px; top: 120px; }
+  .layer.l3 { width: 320px; height: 190px; top: 210px; }
+
+  /* 彩球 */
+  .ornament {
+    position: absolute;
+    border-radius: 50%;
+    box-shadow: inset -3px -4px 6px rgba(0,0,0,.35), 0 0 8px rgba(255,255,255,.25);
+    z-index: 4;
+  }
+
+  /* 树干 */
+  .trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(180deg, #7a4a26, #5a3318);
+    border-radius: 6px;
+    z-index: 1;
+  }
+
+  /* 雪地 */
+  .snow-ground {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 44px;
+    background: radial-gradient(ellipse at 50% 100%, #ffffff 0%, #dfe9f5 70%, rgba(223,233,245,0) 100%);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  /* ===== 礼物盒 ===== */
+  .gifts {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    z-index: 3;
+  }
+
+  .gift {
+    position: relative;
+    border-radius: 6px;
+    box-shadow: 0 6px 12px rgba(0,0,0,.35);
+  }
+
+  .gift::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 100%;
+    background: rgba(255,255,255,.55);
+  }
+
+  .gift.g1 { width: 52px; height: 40px; background: #e0455a; }
+  .gift.g2 { width: 40px; height: 30px; background: #3d7dd6; }
+  .gift.g3 { width: 46px; height: 34px; background: #f2a93b; }
+
+  /* ===== 祝福文字 ===== */
+  .greeting {
+    margin-top: 34px;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .greeting .main {
+    font-size: clamp(30px, 6vw, 46px);
+    font-weight: 800;
+    letter-spacing: 6px;
+    background: linear-gradient(180deg, #fff6d8 0%, #ffd94d 50%, #f0a52a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 24px rgba(255, 217, 77, .35);
+    animation: breathe 2.6s ease-in-out infinite;
+  }
+
+  .greeting .sub {
+    margin-top: 12px;
+    font-size: clamp(14px, 2.4vw, 18px);
+    letter-spacing: 8px;
+    color: #cdd9ec;
+    opacity: .85;
+  }
+
+  @keyframes breathe {
+    0%, 100% { filter: brightness(1); transform: translateY(0); }
+    50%      { filter: brightness(1.15); transform: translateY(-4px); }
+  }
+
+  @media (max-width: 480px) {
+    .tree { width: 250px; height: 340px; }
+    .layer.l1 { width: 132px; height: 118px; top: 28px; }
+    .layer.l2 { width: 188px; height: 134px; top: 96px; }
+    .layer.l3 { width: 250px; height: 150px; top: 168px; }
+    .snow-ground { width: 330px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+
+<div class="scene">
+  <div class="tree">
+    <div class="snow-ground"></div>
+    <div class="trunk"></div>
+
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+    <div class="layer l3"></div>
+
+    <div class="star">★</div>
+
+    <!-- 彩球由 JS 按层生成 -->
+    <div id="ornaments"></div>
+
+    <div class="gifts">
+      <div class="gift g1"></div>
+      <div class="gift g2"></div>
+      <div class="gift g3"></div>
+    </div>
+  </div>
+
+  <div class="greeting">
+    <div class="main">小枫圣诞快乐</div>
+    <div class="sub">MERRY CHRISTMAS</div>
+  </div>
+</div>
+
+<script>
+  /* ===== 彩球与彩灯 ===== */
+  (function () {
+    const box = document.getElementById('ornaments');
+    const colors = ['#ff5d73', '#ffd94d', '#5dd6ff', '#ff9a3d', '#b78bff', '#7dff9e'];
+
+    // 每一层上的彩球位置（百分比：left / top，相对该层）
+    const layers = [
+      { el: document.querySelector('.layer.l1'), spots: [['35%','45%'], ['60%','60%'], ['48%','75%']] },
+      { el: document.querySelector('.layer.l2'), spots: [['28%','35%'], ['66%','42%'], ['40%','60%'], ['58%','72%']] },
+      { el: document.querySelector('.layer.l3'), spots: [['22%','30%'], ['72%','35%'], ['35%','55%'], ['60%','60%'], ['48%','75%']] }
+    ];
+
+    layers.forEach((layer, li) => {
+      const rect = layer.el.getBoundingClientRect();
+      const treeRect = document.querySelector('.tree').getBoundingClientRect();
+      layer.spots.forEach((pos, i) => {
+        const o = document.createElement('div');
+        o.className = 'ornament';
+        const size = 12 + Math.random() * 6;
+        o.style.width = size + 'px';
+        o.style.height = size + 'px';
+        o.style.background = colors[(li + i) % colors.length];
+        o.style.left = `calc(${pos[0]} - ${size / 2}px)`;
+        o.style.top = pos[1];
+        // 跟随缩放：用绝对定位挂在 layer 内部
+        layer.el.appendChild(o);
+        // 闪烁
+        o.style.animation = `glow ${1.2 + Math.random()}s ease-in-out ${Math.random()}s infinite alternate`;
+      });
+    });
+
+    // 注入彩球发光关键帧
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes glow {
+        from { filter: brightness(.8); opacity: .85; }
+        to   { filter: brightness(1.3); opacity: 1; }
+      }`;
+    document.head.appendChild(style);
+  })();
+
+  /* ===== 雪花飘落 ===== */
+  (function () {
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.floor(w / 12);
+      flakes = Array.from({ length: count }, () => makeFlake(true));
+    }
+
+    function makeFlake(randomY) {
+      return {
+        x: Math.random() * w,
+        y: randomY ? Math.random() * h : -10,
+        r: 1.5 + Math.random() * 3,
+        speed: 0.6 + Math.random() * 1.4,
+        drift: (Math.random() - 0.5) * 0.8,
+        opacity: 0.4 + Math.random() * 0.6
+      };
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      flakes.forEach((f, i) => {
+        f.y += f.speed;
+        f.x += f.drift;
+        if (f.y > h + 10) flakes[i] = makeFlake(false);
+        if (f.x < 0) f.x = w;
+        if (f.x > w) f.x = 0;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    tick();
+  })();
+</script>
+
+</body>
+</html>
